@@ -1,0 +1,45 @@
+﻿KẾT QUẢ HAI LƯỢT 13:50 VÀ MỤC TIÊU KHOẢNG +/-2 MM
+
+THAM SỐ ĐÃ XÁC NHẬN
+Raw đi kèm xác nhận cả hai lượt dùng Kp=0.21, Kd=0.010, tau_D=0.040 s, d_filter=1, omega_slew=20 rad/s², omega_limit hiệu dụng=2.222222 rad/s, v_ref=0.300 m/s. Đây không phải bộ 0.22/0.012 từng đề nghị sau lượt 13:35. Cần ghi nhận đúng bộ thực sự đã thử.
+PI trái 0.355/3.317, phải 0.320/3.046 như các lượt trước. Người dùng xác nhận cảm nhận: đỡ lắc rõ so với lượt trước.
+Hai lượt kết thúc DONE/STOP, error NONE; unknown cuối lượt=0; bộ đếm overruns, tx_drop, rx_overflow trong các mẫu đều không tăng. 52 trường gốc trong mọi hàng CSV khớp raw, hex và text raw khớp nhau.
+
+SO VỚI BỘ 13:35 (0.20/0.012/TAU 0.04)
+ĐỎ
+Đỉnh sai số theo bộ đếm cuối lượt 100 Hz: 7.701445 -> 8.066916 mm.
+Tick |e|>=3 mm: 470/2207 (21.30%) -> 438/2235 (19.60%).
+TO_LOAD: MAE 0.901 -> 0.756 mm; đỉnh mẫu 20 Hz 3.58 -> 3.06 mm.
+TO_FORK: MAE 2.589 -> 2.464 mm; đỉnh mẫu 20 Hz 6.79 -> 7.22 mm.
+BRANCH: MAE 4.518 -> 4.618 mm; đỉnh mẫu 20 Hz 7.54 -> 7.58 mm.
+TO_END: MAE 1.352 -> 1.279 mm; đỉnh mẫu 20 Hz 5.02 -> 4.67 mm.
+
+XANH
+Đỉnh sai số theo bộ đếm cuối lượt 100 Hz: 7.496353 -> 8.335060 mm.
+Tick |e|>=3 mm: 501/2235 (22.42%) -> 459/2234 (20.55%).
+TO_LOAD: MAE 0.858 -> 0.830 mm; đỉnh mẫu 20 Hz 3.60 -> 3.01 mm.
+TO_FORK: MAE 2.579 -> 2.476 mm; đỉnh mẫu 20 Hz 7.50 -> 5.97 mm.
+BRANCH: MAE 4.219 -> 3.979 mm; đỉnh mẫu 20 Hz 7.43 -> 8.21 mm.
+TO_END: MAE 1.517 -> 1.344 mm; đỉnh mẫu 20 Hz 6.31 -> 5.19 mm.
+
+NHẬN ĐỊNH
+Bộ 0.21/0.010/tau 0.04 có MAE bám line thường và tỷ lệ tick vượt 3 mm tốt hơn trong hai lượt mới; người dùng thấy đỡ lắc rõ. Đỉnh toàn lượt lại tăng, đặc biệt tại Y, nên không thể gọi bộ này tốt hơn theo mọi tiêu chí hay đã đạt dưới 3 mm.
+Bám line từ đầu tới trạm: MAE 0.756 mm đỏ / 0.830 mm xanh. Đoạn tới Y: 2.464 / 2.476 mm. Đoạn sau Y tới đích: 1.279 / 1.344 mm. Đây là trung bình tuyệt đối của sai số code trong các mẫu di chuyển có line, không phải đảm bảo từng thời điểm nằm trong +/-2 mm.
+Các so sánh chỉ có một lượt mỗi màu mỗi bộ; vị trí đầu, ánh sáng, tải và pin chưa được kiểm soát đầy đủ nên không quy mọi khác biệt cho hệ số. Lấy bộ hiện tại làm mốc hợp lý vì cảm nhận lắc tốt hơn, chưa chốt thông số cuối cùng.
+
+ĐỈNH TẠI Y CÒN RÕ
+Lượt đỏ: t_ms=146440 có e_pd=-6.83 mm, e_raw=+5.35 mm, guide_method=OUTER_EDGE. Tới t_ms=146490, guide_method=FULL, e_pd=e_raw=+4.93 mm. Qua 50 ms, e_pd nhảy +11.76 mm trong khi e_raw chỉ đổi -0.42 mm. Đây là bằng chứng đổi mục tiêu/ước lượng làm sinh thêm bước nhảy, không chỉ do xe thực tế lệch ngang đúng bằng từng ấy.
+Lượt xanh cũng còn các lần đảo lệnh nhanh và sai số dao động sau chuyển phương pháp. Mô tả đầy đủ và biểu đồ trong thư mục này.
+
+MỤC TIÊU NGƯỜI DÙNG CẬP NHẬT
+Muốn sai số quanh +/-2 mm, không có đỉnh lớn. Đây là mục tiêu cần kiểm chứng, chưa đạt và chưa có căn cứ hứa đạt mọi thời điểm ở Y với firmware hiện tại.
+Giữ bộ 0.21/0.010/tau 0.04 làm mốc, giữ PI, v_ref=0.30 m/s và giới hạn omega. Bước cần xử lý là chuyển ước lượng mép nhánh/tâm vạch có tính nhất quán và xác nhận hình học ổn định; sau đó tune lại theo log mới. Chỉ tăng Kp hoặc hạ giới hạn omega không loại bỏ nguồn sai số nhảy và có thể đổi lại mức lắc/khả năng rẽ.
+Không dùng việc cắt ngưỡng hoặc làm mượt cột log để chứng minh xe bám đúng hơn. Giữ cả sai số cảm biến toàn dãy và sai số đưa vào PD; khi đánh giá đỉnh phải dùng thêm bộ đếm 100 Hz.
+Sai số gốc là vị trí ước lượng của line/tâm nhánh so với tâm S3 tại dãy cảm biến phía trước, có LUT; không phải phép đo độc lập tại trục bánh hay tâm xe. Khi thuật toán đổi định nghĩa mục tiêu ở Y, phải kiểm tra tính nhất quán trước khi diễn giải mm là độ lệch hình học thật.
+Bộ kết quả này chỉ phân tích dữ liệu, không sửa firmware, chưa áp dụng hệ số hay gửi UART. Không phải bản firmware đã sửa lỗi Y.
+
+NGUỒN
+D:\AGV_PD_Y_030_20261201\AGV_PD_Y_030_20261201\firmware\agv_fw_pd_y_030\logs\do\agv_full_20261203_135050_423097.csv
+D:\AGV_PD_Y_030_20261201\AGV_PD_Y_030_20261201\firmware\agv_fw_pd_y_030\logs\do\agv_full_20261203_135050_423097.raw.log
+D:\AGV_PD_Y_030_20261201\AGV_PD_Y_030_20261201\firmware\agv_fw_pd_y_030\logs\xanh\agv_full_20261203_135001_358624.csv
+D:\AGV_PD_Y_030_20261201\AGV_PD_Y_030_20261201\firmware\agv_fw_pd_y_030\logs\xanh\agv_full_20261203_135001_358624.raw.log

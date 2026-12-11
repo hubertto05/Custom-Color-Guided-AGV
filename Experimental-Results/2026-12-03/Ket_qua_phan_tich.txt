@@ -1,0 +1,64 @@
+﻿PHÂN TÍCH LOG AGV NGÀY 03/12/2026
+Hai lượt: đỏ 12:51:30; xanh 12:55:47. Không chỉnh firmware, không gửi UART, không thay hệ số.
+
+1. KẾT LUẬN
+Có bằng chứng trực tiếp rằng sai số mục tiêu ở nhánh Y đổi mạnh khi cách ước lượng đổi giữa mép nhánh và tâm toàn vạch. PD phản ứng với cả bước nhảy P và D; lệnh tốc độ bánh đảo nhanh trong khi bánh chưa theo kịp. Đây là vấn đề cần sửa ở đầu vào điều khiển và chuyển cách bám nhánh, không thể coi chỉ đổi Kp/Kd là giải quyết được.
+PI tham gia vào đáp ứng chậm/giảm biên độ so với tốc độ đặt khi lệnh đổi nhanh. Chỉ hai log vòng kín này chưa chứng minh PI tự mất ổn định; cũng chưa đủ để tính một bộ PI mới đáng tin cậy. Giữ nguyên PI cho lần so sánh đầu tiên.
+Sai số ở đây là e_pd của firmware, không phải phép đo độc lập bằng thước/camera. Nhất là ở Y, bước nhảy có phần do đổi tọa độ mục tiêu nên không được diễn giải toàn bộ là xe thực tế lệch ngang đúng bằng từng ấy mm.
+
+2. THAM SỐ THỰC TẾ TỪ RAW LOG
+v_ref=0.300 m/s; PD Kp=0.220000; Kd=0.009000; d_filter=1; tau_s=0.030; omega_slew=20 rad/s².
+PI trái Kp=0.355000, Ki=3.317000; phải Kp=0.320000, Ki=3.046000. Đơn vị Kp: %PWM/rpm; Ki: %PWM/(rpm*s).
+Hệ số lưu thực tế tau=0.03 s khác mặc định 0.05 s của gói mới. Đây là khác biệt cấu hình, không phải bằng chứng tự nó gây hết phần lắc.
+Chu kỳ điều khiển 10 ms; log FULL 20 Hz (mỗi mẫu khoảng 50 ms).
+
+3. KIỂM TRA DỮ LIỆU VÀ KẾT QUẢ
+ĐỎ / nhánh trái
+CSV 660 dòng x 100 cột. Tất cả 52 trường gốc khớp các frame UART raw; dữ liệu hex khớp text.
+Bộ đếm CUỐI LƯỢT 100 Hz: ticks=2195; e_max=9.523527 mm; |e|>=3 mm: 493 ticks (22.46%); unknown=0.
+Chỉ dùng #PD_RUN cuối cùng sau DONE/STOP. Các bộ đếm trước START thuộc lượt cũ vì RESET cố ý giữ chẩn đoán, không được trộn vào kết quả lượt hiện tại.
+Ở BRANCH (20 Hz): RMS sai lệch tốc độ trái=23.21 rpm; phải=24.71 rpm. Không gồm chờ hàng hay lúc khởi động từ đứng yên.
+Ở đoạn TO_LOAD đã bỏ 0.7 s đầu và 0.4 s cuối: RMS sai lệch trái=8.51, phải=8.80 rpm; |e| trung bình=0.807 mm; tốc độ encoder trung bình=0.2994 m/s.
+Trong BRANCH thấy ít nhất 7 lần đổi guide_method giữa các mẫu 20 Hz. Tần suất thật có thể cao hơn vì điều khiển chạy 100 Hz.
+Các bộ đếm lỗi thời gian/truyền thông: {'overruns': 0, 'tx_drop': 0, 'rx_overflow': 0}.
+Đã có sự kiện DONE và STOP, không có #ERR trong các phản hồi tái ghép.
+
+XANH / nhánh phải
+CSV 583 dòng x 100 cột. Tất cả 52 trường gốc khớp các frame UART raw; dữ liệu hex khớp text.
+Bộ đếm CUỐI LƯỢT 100 Hz: ticks=2232; e_max=9.435777 mm; |e|>=3 mm: 468 ticks (20.97%); unknown=0.
+Chỉ dùng #PD_RUN cuối cùng sau DONE/STOP. Các bộ đếm trước START thuộc lượt cũ vì RESET cố ý giữ chẩn đoán, không được trộn vào kết quả lượt hiện tại.
+Ở BRANCH (20 Hz): RMS sai lệch tốc độ trái=29.79 rpm; phải=30.66 rpm. Không gồm chờ hàng hay lúc khởi động từ đứng yên.
+Ở đoạn TO_LOAD đã bỏ 0.7 s đầu và 0.4 s cuối: RMS sai lệch trái=7.22, phải=7.70 rpm; |e| trung bình=0.766 mm; tốc độ encoder trung bình=0.3003 m/s.
+Trong BRANCH thấy ít nhất 1 lần đổi guide_method giữa các mẫu 20 Hz. Tần suất thật có thể cao hơn vì điều khiển chạy 100 Hz.
+Các bộ đếm lỗi thời gian/truyền thông: {'overruns': 0, 'tx_drop': 0, 'rx_overflow': 0}.
+Đã có sự kiện DONE và STOP, không có #ERR trong các phản hồi tái ghép.
+
+4. VÍ DỤ TRỰC TIẾP Ở NHÁNH XANH
+t_ms=44910: guide_method=1 (OUTER_EDGE), e_raw=-7.47 mm, e_pd=+4.30 mm.
+t_ms=44960: guide_method=0 (FULL), e_raw=-7.96 mm, e_pd=-7.96 mm.
+Trong 50 ms: e_raw chỉ đổi -0.49 mm nhưng e_pd đổi -12.26 mm. Bước nhảy do đổi cách chọn mục tiêu là thành phần quan trọng, không thể giải thích chỉ bằng bánh rung do PI.
+Sau bước chuyển: d_filt=-197.56 mm/s, P=+1.7512 rad/s, D=+1.77804 rad/s; tổng lệnh PD chưa giới hạn +3.528 rad/s. Lệnh sau giới hạn/slew +0.895 rad/s, còn encoder ước tính xe vẫn quay -0.862 rad/s.
+Ở t_ms=45010: bánh trái đặt 42.1 rpm, đo 95.4 rpm; phải đặt 134.2 rpm, đo 81.5 rpm. Đây là lệch do lệnh đã đảo trong khi đáp ứng bánh chưa theo kịp, chưa phải chứng minh PI tự dao động.
+
+5. ĐỐI CHIẾU CODE
+src/app/line_guide.c:101-102: trong pha bám nhánh, điều kiện ordinary được xét lại mỗi tick; khi đúng dùng ngay centroid toàn vạch, khi sai chuyển về mép nhánh. Chưa có xác nhận ổn định riêng để chuyển phương pháp này.
+src/app/control_loop.c:153-154: reseed D khi bắt đầu active hoặc sau HOLD; không reseed riêng khi OUTER_EDGE/FULL đổi qua lại. D tiếp tục lấy hiệu của hai mục tiêu khác cách tính.
+src/control/pd_line.c: P và D cộng thành omega; sau đó giới hạn omega và tốc độ thay đổi. Slew giảm độ giật nhưng không sửa việc chọn sai/nhảy mục tiêu.
+src/app/control_loop.c:177-180: tốc độ đặt mỗi bánh đưa vào PI; tốc độ đo lấy trực tiếp từ số đếm encoder theo chu kỳ 10 ms.
+src/control/pi_speed.c: PI có chặn tích phân khi bão hòa. Không thấy lỗi hiển nhiên về đơn vị chu kỳ qua phần đọc code; log hiện tại không đủ xác nhận chất lượng PI trong mọi tải.
+
+6. HƯỚNG XỬ LÝ
+Ưu tiên giữ đúng nhánh mục tiêu và làm chuyển tiếp mép nhánh -> tâm vạch ổn định, nhất quán. Tránh đổi qua lại theo một mẫu hình học; xử lý cả tính liên tục của P lẫn lịch sử D, không chỉ xóa D rồi giữ nguyên bước nhảy P.
+Giữ PI như hiện tại khi so sánh thay đổi này; giữ v_ref=0.30 m/s theo yêu cầu. Sau đó mới đánh giá động học PI dưới tải bằng lệnh tốc độ thay đổi có kiểm soát và log đủ nhanh.
+Một phép thử thông số riêng, nếu cần, là giữ Kp/Kd/PI và tăng pd_d_tau từ 0.03 lên 0.05 s. Đây chỉ là thử tăng lọc D, không phải cách sửa nhánh Y hay bộ số được xác nhận tối ưu. Chưa SAVE trước khi chạy kiểm tra cả hai màu; không hứa đạt 3 mm.
+Không thể tái hiện D 100 Hz chính xác từ dữ liệu 20 Hz; dùng d_filt/omega đã ghi để nhận xét, không tính lại D từ chênh hai hàng CSV rồi coi là D thật.
+Không có phép đo độc lập để kết luận mức trượt, độ rơ cơ khí hay sai số ngang thật tại nhánh. Các nhận định về nguyên nhân được giới hạn ở bằng chứng lệnh và đáp ứng đã ghi.
+
+7. CÁCH ĐỌC HÌNH
+Y_junction_compare.png: hai cột đỏ/xanh; trục ngang tính từ sự kiện FORK. Hàng 1: sai số PD và sai số toàn dãy cảm biến; hai đường không phải hai phép đo ngang độc lập. Hàng 2: omega đặt và ước tính encoder. Hàng 3-4: tốc độ đặt/đo bánh. Hàng 5: PWM trái/phải. Đường nối chỉ để đọc các mẫu 20 Hz, không biểu diễn tất cả tick điều khiển.
+
+8. NGUỒN
+D:\AGV_PD_Y_030_20261201\AGV_PD_Y_030_20261201\firmware\agv_fw_pd_y_030\logs\do\agv_full_20261203_125130_236607.csv
+D:\AGV_PD_Y_030_20261201\AGV_PD_Y_030_20261201\firmware\agv_fw_pd_y_030\logs\do\agv_full_20261203_125130_236607.raw.log
+D:\AGV_PD_Y_030_20261201\AGV_PD_Y_030_20261201\firmware\agv_fw_pd_y_030\logs\xanh\agv_full_20261203_125547_578021.csv
+D:\AGV_PD_Y_030_20261201\AGV_PD_Y_030_20261201\firmware\agv_fw_pd_y_030\logs\xanh\agv_full_20261203_125547_578021.raw.log

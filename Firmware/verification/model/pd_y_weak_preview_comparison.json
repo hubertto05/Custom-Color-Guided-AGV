@@ -1,0 +1,82 @@
+[
+  {
+    "variant": "pd_y_closedloop_audit.exe",
+    "profile": 0,
+    "faults": 0,
+    "early_cases": 8,
+    "captured_cases": 8,
+    "max_true_error_mm": 10.721,
+    "max_target_mm": 10.392,
+    "all_3mm_cases": 0
+  },
+  {
+    "variant": "pd_y_closedloop_audit.exe",
+    "profile": 1,
+    "faults": 0,
+    "early_cases": 0,
+    "captured_cases": 0,
+    "max_true_error_mm": 1.773,
+    "max_target_mm": 5.078,
+    "all_3mm_cases": 8
+  },
+  {
+    "variant": "pd_y_closedloop_audit.exe",
+    "profile": 2,
+    "faults": 0,
+    "early_cases": 0,
+    "captured_cases": 0,
+    "max_true_error_mm": 0.581,
+    "max_target_mm": 3.284,
+    "all_3mm_cases": 8
+  },
+  {
+    "variant": "pd_y_closedloop_audit.exe",
+    "profile": 3,
+    "faults": 0,
+    "early_cases": 0,
+    "captured_cases": 0,
+    "max_true_error_mm": 0.581,
+    "max_target_mm": 3.284,
+    "all_3mm_cases": 8
+  },
+  {
+    "variant": "pd_y_weak_preview.exe",
+    "profile": 0,
+    "faults": 0,
+    "early_cases": 8,
+    "captured_cases": 8,
+    "max_true_error_mm": 8.341,
+    "max_target_mm": 10.244,
+    "all_3mm_cases": 0
+  },
+  {
+    "variant": "pd_y_weak_preview.exe",
+    "profile": 1,
+    "faults": 0,
+    "early_cases": 0,
+    "captured_cases": 0,
+    "max_true_error_mm": 1.773,
+    "max_target_mm": 5.078,
+    "all_3mm_cases": 8
+  },
+  {
+    "variant": "pd_y_weak_preview.exe",
+    "profile": 2,
+    "faults": 0,
+    "early_cases": 0,
+    "captured_cases": 0,
+    "max_true_error_mm": 0.581,
+    "max_target_mm": 3.284,
+    "all_3mm_cases": 8
+  },
+  {
+    "variant": "pd_y_weak_preview.exe",
+    "profile": 3,
+    "faults": 0,
+    "early_cases": 8,
+    "captured_cases": 8,
+    "max_true_error_mm": 3.46,
+    "max_target_mm": 7.651,
+    "all_3mm_cases": 4
+  }
+]

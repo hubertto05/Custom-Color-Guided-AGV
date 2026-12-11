@@ -1,0 +1,13 @@
+(version 1)
+(rule "Default track width" (condition "A.NetClass == 'Default'") (constraint track_width (min 0.25mm) (opt 0.25mm) (max 0.25mm)))
+(rule "LINE_SIGNAL track width" (condition "A.NetClass == 'LINE_SIGNAL'") (constraint track_width (min 0.25mm) (opt 0.25mm) (max 0.25mm)))
+(rule "LINE_SUPPLY track width" (condition "A.NetClass == 'LINE_SUPPLY'") (constraint track_width (min 0.4mm) (opt 0.4mm) (max 0.4mm)))
+(rule "LINE_RETURN track width" (condition "A.NetClass == 'LINE_RETURN'") (constraint track_width (min 0.4mm) (opt 0.4mm) (max 0.4mm)))
+(rule "LED track width" (condition "A.NetClass == 'LED'") (constraint track_width (min 0.25mm) (opt 0.25mm) (max 0.25mm)))
+(rule "Standard via annulus" (constraint via_diameter (min 0.7mm)) (constraint hole_size (min 0.3mm)) (constraint annular_width (min 0.2mm)))
+
+(rule "Default via size" (condition "A.Type == 'Via' && A.NetClass == 'Default'") (constraint via_diameter (min 0.7mm) (max 0.7mm)) (constraint hole_size (min 0.3mm) (max 0.3mm)))
+(rule "LED via size" (condition "A.Type == 'Via' && A.NetClass == 'LED'") (constraint via_diameter (min 0.7mm) (max 0.7mm)) (constraint hole_size (min 0.3mm) (max 0.3mm)))
+(rule "LINE_RETURN via size" (condition "A.Type == 'Via' && A.NetClass == 'LINE_RETURN'") (constraint via_diameter (min 0.7mm) (max 0.7mm)) (constraint hole_size (min 0.3mm) (max 0.3mm)))
+(rule "LINE_SIGNAL via size" (condition "A.Type == 'Via' && A.NetClass == 'LINE_SIGNAL'") (constraint via_diameter (min 0.7mm) (max 0.7mm)) (constraint hole_size (min 0.3mm) (max 0.3mm)))
+(rule "LINE_SUPPLY via size" (condition "A.Type == 'Via' && A.NetClass == 'LINE_SUPPLY'") (constraint via_diameter (min 0.7mm) (max 0.7mm)) (constraint hole_size (min 0.3mm) (max 0.3mm)))

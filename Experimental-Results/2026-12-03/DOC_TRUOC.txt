@@ -1,0 +1,8 @@
+﻿MỚI NHẤT: Ket_qua_PD_1350/Ket_qua_va_muc_tieu_2mm.txt. Hai lượt thực tế dùng 0.21/0.010/tau 0.04; người dùng xác nhận đỡ lắc rõ. Bám thường/tỷ lệ vượt 3 mm cải thiện, nhưng đỉnh Y còn ~8 mm. Mục tiêu mới quanh +/-2 mm chưa đạt; giữ bộ này làm mốc, cần xử lý chuyển cách ước lượng ở Y. Đây là bộ phân tích, chưa có firmware sửa Y.
+
+Tài liệu trước được giữ theo trình tự:
+1. Ket_qua_phan_tich.txt: hai log đầu.
+2. Kiem_tra_PI: ba thử nghiệm PI.
+3. Thu_PD_020_0012: lựa chọn bộ thử 13:35.
+4. Ket_qua_PD_1335: kết quả 13:35 và đề nghị khi đó.
+5. Ket_qua_PD_1350: bộ thực tế mới, ưu tiên đọc mục này.

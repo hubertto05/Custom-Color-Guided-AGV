@@ -1,0 +1,289 @@
+{
+  "45": {
+    "source": "D:\\AGV_PD_Y_030_20261201\\AGV_PD_Y_030_20261201\\firmware\\agv_fw_pd_y_030\\logs\\test_pi\\pi_45_20261203_131530.log",
+    "sha256": "b9b3cd5d27535f2973d7b7f3f6c299c26212f409022712d70a4ecbdaa527612e",
+    "rows": 299,
+    "active_samples": 150,
+    "steady_samples": 100,
+    "service_event_ms": 113120,
+    "active_start_s": 0.013,
+    "active_last_s": 2.99,
+    "events": [
+      "#OK STOP brake",
+      "#EVT,112920,STATE,STOP",
+      "#OK RESET to wait; START required",
+      "#EVT,112970,STATE,READY",
+      "#STATUS state=READY error=NONE cal_line=1 cal_color=1 tcs=1 params_v=8 source=flash",
+      "#STATUS v_task_mps=0.300 v_ref_mps=0.000 omega_limit_eff_radps=2.222222 red_branch=LEFT blue_branch=RIGHT end_on_white=1 autostart_pending=0",
+      "#STATUS dt_us=10000 loop_us=308 overruns=0 tx_drop=0 reset=0 opto_inv=1 aw=conditional",
+      "#GAINS PI kp_l=0.355000 ki_l=3.317000 kp_r=0.320000 ki_r=3.046000 units=%PWM/rpm,%PWM/(rpm*s)",
+      "#GAINS PD omega_radps kp=0.220000 kd=0.009000 units=(rad/s)/mm,(rad/s)/(mm/s) d_filter=1 tau_s=0.030 omega_slew_rps2=20.000",
+      "#OK TELEM",
+      "#OK test started; STOP aborts",
+      "#EVT,113120,STATE,SERVICE",
+      "#EVT,116130,STATE,READY"
+    ],
+    "dt_us_values": [
+      10000
+    ],
+    "sample_interval_ms": {
+      "20.0": 281,
+      "19.0": 3,
+      "22.0": 3,
+      "18.0": 3,
+      "23.0": 3,
+      "17.0": 3,
+      "21.0": 2
+    },
+    "errors": [],
+    "wheels": {
+      "l": {
+        "t10_s": 0.03,
+        "t90_s": 0.21,
+        "rise_10_90_s": 0.18,
+        "settle_5pct_100msmean_s": 0.59,
+        "peak_rpm": 50.0,
+        "overshoot_pct": 11.11111111111111,
+        "peak_time_s": 1.21,
+        "steady_mean_rpm": 44.86199999999997,
+        "steady_std_rpm": 1.7230078351533982,
+        "steady_min_rpm": 40.9,
+        "steady_max_rpm": 50.0,
+        "steady_bias_rpm": -0.13800000000002655,
+        "steady_mae_rpm": 1.0099999999999991,
+        "steady_rms_error_rpm": 1.7285253830939253,
+        "steady_100msmean_min": 43.6,
+        "steady_100msmean_max": 46.32,
+        "steady_pwm_mean_pct": 15.096000000000002,
+        "steady_pwm_min_pct": 13.2,
+        "steady_pwm_max_pct": 16.7,
+        "peak_abs_pwm_pct": 17.5,
+        "steady_count_rate_per_s": 991.4141414141413,
+        "speed_levels_rpm": {
+          "40.9": 14,
+          "45.4": 84,
+          "50.0": 2
+        }
+      },
+      "r": {
+        "t10_s": 0.03,
+        "t90_s": 0.23,
+        "rise_10_90_s": 0.2,
+        "settle_5pct_100msmean_s": 0.49,
+        "peak_rpm": 49.8,
+        "overshoot_pct": 10.66666666666666,
+        "peak_time_s": 1.73,
+        "steady_mean_rpm": 44.94000000000001,
+        "steady_std_rpm": 1.3767352686700518,
+        "steady_min_rpm": 40.8,
+        "steady_max_rpm": 49.8,
+        "steady_bias_rpm": -0.05999999999998806,
+        "steady_mae_rpm": 0.6959999999999976,
+        "steady_rms_error_rpm": 1.3780420893427026,
+        "steady_100msmean_min": 43.49999999999999,
+        "steady_100msmean_max": 46.2,
+        "steady_pwm_mean_pct": 15.150000000000002,
+        "steady_pwm_min_pct": 13.5,
+        "steady_pwm_max_pct": 16.7,
+        "peak_abs_pwm_pct": 16.9,
+        "steady_count_rate_per_s": 994.4444444444443,
+        "speed_levels_rpm": {
+          "40.8": 9,
+          "45.3": 90,
+          "49.8": 1
+        }
+      }
+    },
+    "steady_wheel_difference_rpm": -0.07799999999999856
+  },
+  "88": {
+    "source": "D:\\AGV_PD_Y_030_20261201\\AGV_PD_Y_030_20261201\\firmware\\agv_fw_pd_y_030\\logs\\test_pi\\pi_88_20261203_131530.log",
+    "sha256": "385be579bf8344e964760afc3c61c056594743e0e871b514976bbc96030a388d",
+    "rows": 285,
+    "active_samples": 150,
+    "steady_samples": 100,
+    "service_event_ms": 119400,
+    "active_start_s": 0.01,
+    "active_last_s": 2.99,
+    "events": [
+      "#OK STOP brake",
+      "#EVT,119200,STATE,STOP",
+      "#OK RESET to wait; START required",
+      "#EVT,119250,STATE,READY",
+      "#STATUS state=READY error=NONE cal_line=1 cal_color=1 tcs=1 params_v=8 source=flash",
+      "#STATUS v_task_mps=0.300 v_ref_mps=0.000 omega_limit_eff_radps=2.222222 red_branch=LEFT blue_branch=RIGHT end_on_white=1 autostart_pending=0",
+      "#STATUS dt_us=10000 loop_us=328 overruns=0 tx_drop=0 reset=0 opto_inv=1 aw=conditional",
+      "#GAINS PI kp_l=0.355000 ki_l=3.317000 kp_r=0.320000 ki_r=3.046000 units=%PWM/rpm,%PWM/(rpm*s)",
+      "#GAINS PD omega_radps kp=0.220000 kd=0.009000 units=(rad/s)/mm,(rad/s)/(mm/s) d_filter=1 tau_s=0.030 omega_slew_rps2=20.000",
+      "#OK TELEM",
+      "#OK test started; STOP aborts",
+      "#EVT,119400,STATE,SERVICE",
+      "#EVT,122410,STATE,READY"
+    ],
+    "dt_us_values": [
+      10000
+    ],
+    "sample_interval_ms": {
+      "20.0": 272,
+      "21.0": 2,
+      "19.0": 2,
+      "22.0": 2,
+      "18.0": 2,
+      "23.0": 2,
+      "17.0": 2
+    },
+    "errors": [],
+    "wheels": {
+      "l": {
+        "t10_s": 0.03,
+        "t90_s": 0.27,
+        "rise_10_90_s": 0.24000000000000002,
+        "settle_5pct_100msmean_s": 0.47,
+        "peak_rpm": 90.8,
+        "overshoot_pct": 3.1818181818181785,
+        "peak_time_s": 0.53,
+        "steady_mean_rpm": 87.87499999999994,
+        "steady_std_rpm": 2.1463632031881277,
+        "steady_min_rpm": 86.3,
+        "steady_max_rpm": 90.8,
+        "steady_bias_rpm": -0.12500000000005684,
+        "steady_mae_rpm": 2.0850000000000004,
+        "steady_rms_error_rpm": 2.15,
+        "steady_100msmean_min": 86.3,
+        "steady_100msmean_max": 89.9,
+        "steady_pwm_mean_pct": 27.474,
+        "steady_pwm_min_pct": 26.3,
+        "steady_pwm_max_pct": 28.1,
+        "peak_abs_pwm_pct": 34.2,
+        "steady_count_rate_per_s": 1937.3737373737372,
+        "speed_levels_rpm": {
+          "86.3": 65,
+          "90.8": 35
+        }
+      },
+      "r": {
+        "t10_s": 0.03,
+        "t90_s": 0.29,
+        "rise_10_90_s": 0.26,
+        "settle_5pct_100msmean_s": 0.49,
+        "peak_rpm": 90.6,
+        "overshoot_pct": 2.9545454545454484,
+        "peak_time_s": 0.63,
+        "steady_mean_rpm": 87.88600000000001,
+        "steady_std_rpm": 2.262433203433858,
+        "steady_min_rpm": 86.0,
+        "steady_max_rpm": 90.6,
+        "steady_bias_rpm": -0.11399999999999011,
+        "steady_mae_rpm": 2.2459999999999978,
+        "steady_rms_error_rpm": 2.2653035116734332,
+        "steady_100msmean_min": 86.0,
+        "steady_100msmean_max": 89.67999999999999,
+        "steady_pwm_mean_pct": 27.310000000000006,
+        "steady_pwm_min_pct": 26.3,
+        "steady_pwm_max_pct": 28.0,
+        "peak_abs_pwm_pct": 30.8,
+        "steady_count_rate_per_s": 1943.4343434343432,
+        "speed_levels_rpm": {
+          "86.0": 59,
+          "90.6": 41
+        }
+      }
+    },
+    "steady_wheel_difference_rpm": -0.011000000000000511
+  },
+  "135": {
+    "source": "D:\\AGV_PD_Y_030_20261201\\AGV_PD_Y_030_20261201\\firmware\\agv_fw_pd_y_030\\logs\\test_pi\\pi_135_20261203_131530.log",
+    "sha256": "6f088a0c5de88e80d70e188a4cf40e9b2d7038f272a822e2fd08d4e8c51a82a0",
+    "rows": 271,
+    "active_samples": 150,
+    "steady_samples": 100,
+    "service_event_ms": 125400,
+    "active_start_s": 0.01,
+    "active_last_s": 2.99,
+    "events": [
+      "#OK STOP brake",
+      "#EVT,125200,STATE,STOP",
+      "#OK RESET to wait; START required",
+      "#EVT,125253,STATE,READY",
+      "#STATUS state=READY error=NONE cal_line=1 cal_color=1 tcs=1 params_v=8 source=flash",
+      "#STATUS v_task_mps=0.300 v_ref_mps=0.000 omega_limit_eff_radps=2.222222 red_branch=LEFT blue_branch=RIGHT end_on_white=1 autostart_pending=0",
+      "#STATUS dt_us=10000 loop_us=308 overruns=0 tx_drop=0 reset=0 opto_inv=1 aw=conditional",
+      "#GAINS PI kp_l=0.355000 ki_l=3.317000 kp_r=0.320000 ki_r=3.046000 units=%PWM/rpm,%PWM/(rpm*s)",
+      "#GAINS PD omega_radps kp=0.220000 kd=0.009000 units=(rad/s)/mm,(rad/s)/(mm/s) d_filter=1 tau_s=0.030 omega_slew_rps2=20.000",
+      "#OK TELEM",
+      "#OK test started; STOP aborts",
+      "#EVT,125400,STATE,SERVICE",
+      "#EVT,128410,STATE,READY"
+    ],
+    "dt_us_values": [
+      10000
+    ],
+    "sample_interval_ms": {
+      "20.0": 256,
+      "23.0": 3,
+      "17.0": 3,
+      "21.0": 2,
+      "19.0": 2,
+      "22.0": 2,
+      "18.0": 2
+    },
+    "errors": [],
+    "wheels": {
+      "l": {
+        "t10_s": 0.03,
+        "t90_s": 0.23,
+        "rise_10_90_s": 0.2,
+        "settle_5pct_100msmean_s": 0.43,
+        "peak_rpm": 136.3,
+        "overshoot_pct": 0.9629629629629713,
+        "peak_time_s": 0.53,
+        "steady_mean_rpm": 134.92,
+        "steady_std_rpm": 2.107984819679697,
+        "steady_min_rpm": 131.7,
+        "steady_max_rpm": 136.3,
+        "steady_bias_rpm": -0.0800000000000125,
+        "steady_mae_rpm": 1.9000000000000115,
+        "steady_rms_error_rpm": 2.1095023109729087,
+        "steady_100msmean_min": 132.61999999999998,
+        "steady_100msmean_max": 136.3,
+        "steady_pwm_mean_pct": 40.864000000000004,
+        "steady_pwm_min_pct": 40.2,
+        "steady_pwm_max_pct": 42.2,
+        "peak_abs_pwm_pct": 52.4,
+        "steady_count_rate_per_s": 2973.232323232323,
+        "speed_levels_rpm": {
+          "131.7": 30,
+          "136.3": 70
+        }
+      },
+      "r": {
+        "t10_s": 0.03,
+        "t90_s": 0.25,
+        "rise_10_90_s": 0.22,
+        "settle_5pct_100msmean_s": 0.39,
+        "peak_rpm": 135.8,
+        "overshoot_pct": 0.592592592592601,
+        "peak_time_s": 0.59,
+        "steady_mean_rpm": 134.89999999999995,
+        "steady_std_rpm": 1.8,
+        "steady_min_rpm": 131.3,
+        "steady_max_rpm": 135.8,
+        "steady_bias_rpm": -0.10000000000005116,
+        "steady_mae_rpm": 1.3800000000000068,
+        "steady_rms_error_rpm": 1.8027756377319941,
+        "steady_100msmean_min": 134.0,
+        "steady_100msmean_max": 135.8,
+        "steady_pwm_mean_pct": 40.432,
+        "steady_pwm_min_pct": 40.0,
+        "steady_pwm_max_pct": 41.7,
+        "peak_abs_pwm_pct": 47.3,
+        "steady_count_rate_per_s": 2981.8181818181815,
+        "speed_levels_rpm": {
+          "131.3": 20,
+          "135.8": 80
+        }
+      }
+    },
+    "steady_wheel_difference_rpm": 0.01999999999999318
+  }
+}

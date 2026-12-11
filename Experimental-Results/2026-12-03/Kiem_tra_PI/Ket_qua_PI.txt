@@ -1,0 +1,57 @@
+﻿KIỂM TRA PI - BA LOG 45, 88 VÀ 135 RPM NGÀY 03/12/2026
+
+KẾT LUẬN
+Trong ba phép thử bước từ đứng yên lên tốc độ cố định, hai vòng PI giữ tốc độ tốt và khá cân nhau. Chưa thấy dao động lớn kéo dài hoặc dấu hiệu mất ổn định ở các điều kiện đã thử. Chưa có lý do đổi PI để chữa hiện tượng lắc ở Y.
+Ổn định ở tốc độ cố định không có nghĩa theo kịp mọi lệnh đổi nhanh. Thời gian đạt 90% tốc độ đặt khoảng 0.21-0.29 s trong phép thử này. Ở Y, lệnh bánh đã đổi mạnh trong 50-100 ms. Đây là so sánh về thang thời gian, không phải đo trực tiếp đáp ứng bước 135 -> 45 rpm hoặc ngược lại.
+Phần kiểm tra này bổ sung báo cáo log bám line trong cùng ZIP: ưu tiên sửa bước nhảy mục tiêu Y và chuyển phương pháp ước lượng. Giữ PI để so sánh trước/sau, chưa đồng thời thay cả hai vòng.
+
+THIẾT LẬP VÀ CÁCH TÍNH
+Từ STATUS/GAINS: PI trái Kp=0.355, Ki=3.317; phải Kp=0.320, Ki=3.046. Đơn vị Kp %PWM/rpm; Ki %PWM/(rpm*s).
+PD không tham gia SPEED_TEST. Bộ số PD in trong STATUS không có nghĩa PD đang chạy trong các phép thử này.
+Mỗi log có 150 mẫu SERVICE, tần suất 50 Hz, thử hai bánh cùng tốc độ khoảng 3 s. Đánh giá ổn định trên 100 mẫu từ sau giây thứ 1. Không gộp dữ liệu đã phanh về READY vào trung bình tốc độ đang chạy.
+Các cột drpm và dpct được chia 10 đúng một lần. dt_us của mọi mẫu đọc được đều là 10000 us. Không có #ERR; cả ba kết thúc SERVICE và trở về READY.
+Mốc thời gian dựa theo sự kiện SERVICE. t90 là mẫu đầu tiên có rpm đo >=90% rpm đặt; độ phân giải khoảng 20 ms, sự kiện/snapshot có thể lệch thêm một tick 10 ms. Không diễn giải các con số đến độ chính xác mili giây.
+Thời gian vào dải +/-5% dùng trung bình trượt nhân quả 5 mẫu (100 ms ở tần suất danh định) và yêu cầu ở lại trong dải đến hết thử. Đây là chỉ số đã làm trung bình, không phải thời gian xác lập 2% của tốc độ thật.
+Các mức rpm rời rạc cách nhau khoảng 4.5 rpm phù hợp đếm encoder trong 10 ms. Biên độ từng mẫu không tương đương hoàn toàn biên độ rung cơ học.
+
+KẾT QUẢ
+ĐẶT 45 rpm
+Trái: trung bình sau 1 s 44.862 rpm; độ lệch trung bình -0.138 rpm; RMS sai lệch 1.729 rpm; min-max 40.9-50.0 rpm.
+t90=0.21 s; thời gian tăng 10-90%=0.18 s; vào và giữ +/-5% trên trung bình 100 ms: 0.59 s.
+PWM ổn định trung bình 15.10%; min-max 13.2-16.7%; đỉnh |PWM| trong lúc thử 17.5%.
+Phải: trung bình sau 1 s 44.940 rpm; độ lệch trung bình -0.060 rpm; RMS sai lệch 1.378 rpm; min-max 40.8-49.8 rpm.
+t90=0.23 s; thời gian tăng 10-90%=0.20 s; vào và giữ +/-5% trên trung bình 100 ms: 0.49 s.
+PWM ổn định trung bình 15.15%; min-max 13.5-16.7%; đỉnh |PWM| trong lúc thử 16.9%.
+
+ĐẶT 88 rpm
+Trái: trung bình sau 1 s 87.875 rpm; độ lệch trung bình -0.125 rpm; RMS sai lệch 2.150 rpm; min-max 86.3-90.8 rpm.
+t90=0.27 s; thời gian tăng 10-90%=0.24 s; vào và giữ +/-5% trên trung bình 100 ms: 0.47 s.
+PWM ổn định trung bình 27.47%; min-max 26.3-28.1%; đỉnh |PWM| trong lúc thử 34.2%.
+Phải: trung bình sau 1 s 87.886 rpm; độ lệch trung bình -0.114 rpm; RMS sai lệch 2.265 rpm; min-max 86.0-90.6 rpm.
+t90=0.29 s; thời gian tăng 10-90%=0.26 s; vào và giữ +/-5% trên trung bình 100 ms: 0.49 s.
+PWM ổn định trung bình 27.31%; min-max 26.3-28.0%; đỉnh |PWM| trong lúc thử 30.8%.
+
+ĐẶT 135 rpm
+Trái: trung bình sau 1 s 134.920 rpm; độ lệch trung bình -0.080 rpm; RMS sai lệch 2.110 rpm; min-max 131.7-136.3 rpm.
+t90=0.23 s; thời gian tăng 10-90%=0.20 s; vào và giữ +/-5% trên trung bình 100 ms: 0.43 s.
+PWM ổn định trung bình 40.86%; min-max 40.2-42.2%; đỉnh |PWM| trong lúc thử 52.4%.
+Phải: trung bình sau 1 s 134.900 rpm; độ lệch trung bình -0.100 rpm; RMS sai lệch 1.803 rpm; min-max 131.3-135.8 rpm.
+t90=0.25 s; thời gian tăng 10-90%=0.22 s; vào và giữ +/-5% trên trung bình 100 ms: 0.39 s.
+PWM ổn định trung bình 40.43%; min-max 40.0-41.7%; đỉnh |PWM| trong lúc thử 47.3%.
+
+CÁCH ĐỌC MỨC 45 RPM
+Có mẫu 50.0 rpm bên trái và 49.8 rpm bên phải. Nếu lấy đỉnh tức thời thì tương ứng 11.1% và 10.7% cao hơn đặt, nhưng các đỉnh xuất hiện muộn (1.21 s và 1.73 s), không phải đỉnh vượt lố ngay trong quá trình tăng tốc. Tốc độ trung bình trượt 100 ms sau 1 s chỉ khoảng 43.6-46.32 rpm trái và 43.5-46.2 rpm phải. Không dùng vài mẫu rời rạc đó để khẳng định PI mất ổn định.
+
+GIỚI HẠN
+Log không chứa thông tin xác nhận bánh được kê hay chạy trên sàn. Hướng dẫn trước yêu cầu kê bánh; nếu đúng như vậy, đây là kết quả không tải. Chưa đại diện cho tải hàng, ma sát nền, chuyển hướng, hoặc chuyển bất đối xứng 45/135 rpm liên tục giữa hai bánh.
+SPEED_TEST hiện tại khởi tạo lại PI cho mỗi lượt, nên không dùng ba lượt tách biệt để giả làm một thử nghiệm liên tục 45 -> 88 -> 135 rpm.
+Giá trị tốc độ trung bình là trung bình các mẫu telemetry, không phải phép đo bằng máy đo tốc độ độc lập. Chưa đọc lại CPR trong lượt này nên không tự khẳng định giá trị CPR hay độ chính xác tuyệt đối đã hiệu chuẩn.
+Ba log chỉ có trường SPEED, không có bộ đếm overrun/tx_drop trong từng mẫu. STATUS đầu lượt ghi 0, mọi mẫu có dt_us=10000, không xuất hiện ERROR; không được coi đó là bản ghi liên tục mọi bộ đếm trong từng tick.
+
+NGUỒN
+D:\AGV_PD_Y_030_20261201\AGV_PD_Y_030_20261201\firmware\agv_fw_pd_y_030\logs\test_pi\pi_45_20261203_131530.log
+SHA256: b9b3cd5d27535f2973d7b7f3f6c299c26212f409022712d70a4ecbdaa527612e
+D:\AGV_PD_Y_030_20261201\AGV_PD_Y_030_20261201\firmware\agv_fw_pd_y_030\logs\test_pi\pi_88_20261203_131530.log
+SHA256: 385be579bf8344e964760afc3c61c056594743e0e871b514976bbc96030a388d
+D:\AGV_PD_Y_030_20261201\AGV_PD_Y_030_20261201\firmware\agv_fw_pd_y_030\logs\test_pi\pi_135_20261203_131530.log
+SHA256: 6f088a0c5de88e80d70e188a4cf40e9b2d7038f272a822e2fd08d4e8c51a82a0

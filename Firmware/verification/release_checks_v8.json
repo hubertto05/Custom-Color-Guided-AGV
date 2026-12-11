@@ -1,0 +1,23 @@
+{
+  "release": "PD Y early capture candidate 2026-12-01",
+  "parameter_version": 8,
+  "parameter_record_bytes": 220,
+  "parameter_page": "0x0800FC00",
+  "flash_load_end": "0x800a8d4",
+  "elf_sha256": "9b06b105010c571397471962c340370ddce82945a8e0935bf6a14b31d2c8a6ec",
+  "bin_sha256": "09209a85dc2bbf1ee81eb04769a7dd9a59fb70bbad900291a2566f1465d290ac",
+  "bin_bytes": 43220,
+  "pi_source_unchanged": true,
+  "pi_sha256": "aa08813785438d56c09e9effd026e6ca2169f7de372a6f0297404d24167fb29b",
+  "firmware_tests_passed": 90,
+  "logger_tests_passed": 55,
+  "hardware_uploaded": false,
+  "physical_3mm_goal_verified": false,
+  "native_suites": 7,
+  "logger_native_fields": 52,
+  "csv_columns": 100,
+  "pi_source_sha256": "aa08813785438d56c09e9effd026e6ca2169f7de372a6f0297404d24167fb29b",
+  "synthetic_Y_cases": 8,
+  "synthetic_Y_navigation_pass": 8,
+  "synthetic_Y_pointwise_3mm_pass": 0
+}

@@ -1,0 +1,22 @@
+BẢN THỬ PD VÀ NHẬN NHÁNH Y SỚM NGÀY 01 12 2026
+
+Giữ PI và tốc độ yêu cầu 0,30 m/s. Đây là ứng viên cần thử, không phải bản đã được chứng nhận dưới 3 mm.
+Các mô phỏng Y vẫn có đoạn vượt 3 mm. Đã build và kiểm tra phần mềm, chưa nạp hoặc chạy trên xe thật.
+
+Đọc deliverables/Huong_dan_PD_nhan_Y_som.docx hoặc .txt trước khi thực hiện.
+1. Trên bản đang chạy: STOP, ghi lại STATUS/GAINS/CPR/dấu/autostart; SET autostart 0 rồi SAVE.
+2. Giữ ngắt nguồn động cơ hoặc kê chắc bánh, vẫn cấp nguồn logic và nối ST-Link.
+3. Giải nén, mở firmware/agv_fw_pd_y_030. Chạy:
+   powershell -ExecutionPolicy Bypass -File .\nap_firmware.ps1
+   Script sao lưu và đối chiếu trang tham số; không dùng Mass erase/Full chip erase.
+4. Mở UART: STOP, STATUS, GAINS, GET v_ref, GET pd_omega_slew, LINE, COLOR và đối chiếu CPR/dấu.
+   STATUS cần params_v=8, hiệu chuẩn/cảm biến hợp lệ. PI và dữ liệu đã lưu phải khớp trước nâng cấp.
+5. Bộ thử: SET v_ref 0.30; SET pd_kp 0.25; SET pd_kd 0.008; SET pd_d_filter 1;
+   SET pd_d_tau 0.05; SET pd_omega_slew 20. Gửi từng lệnh riêng khi STOP. Chưa SAVE bộ thử.
+6. Căn sai số đầu tuyến gần 0; chạy riêng đỏ và xanh bằng logger MỚI theo hướng dẫn.
+   Gửi hai CSV và raw log để đánh giá. guide_valid=0 không được coi là đạt 3 mm.
+
+Nâng cấp v6/v7 hợp lệ giữ hiệu chuẩn và các hệ số đã SAVE; không cần CAL lại nếu dữ liệu/kiểm tra thật vẫn đúng.
+Nếu mất/hỏng dữ liệu, giữ xe dừng và dùng bản sao trong backups; không SAVE mặc định lên dữ liệu cũ.
+Build không nạp: powershell -ExecutionPolicy Bypass -File .\build_firmware.ps1
+Build rồi nạp có sao lưu: powershell -ExecutionPolicy Bypass -File .\nap_firmware.ps1 -Build

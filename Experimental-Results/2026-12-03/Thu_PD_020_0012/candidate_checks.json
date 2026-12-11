@@ -1,0 +1,553 @@
+{
+  "kind": "offline support for a physical trial, not an identified full vehicle model or proof of 3mm",
+  "inner_step_fit": {
+    "l": {
+      "tau_s": 0.08400000000000003,
+      "delay_s": 0.004,
+      "normalized_mse": 0.0025073123554197334
+    },
+    "r": {
+      "tau_s": 0.09400000000000004,
+      "delay_s": 0.004,
+      "normalized_mse": 0.0021749725285193956
+    }
+  },
+  "assumptions": "first-order inner speed loop; forward speed .30m/s; sensor offset .068m; nonlinear Y smoke test uses optical and motor assumptions from previous release, not replay of recorded trajectory",
+  "results": [
+    {
+      "label": "current",
+      "kp": 0.22,
+      "kd": 0.009,
+      "tau_D": 0.03,
+      "slew": 20,
+      "linearized_poles": [
+        {
+          "inner_tau_s": 0.09,
+          "stable": true,
+          "min_damping": 0.5800374902075907
+        },
+        {
+          "inner_tau_s": 0.12,
+          "stable": true,
+          "min_damping": 0.41261977962782714
+        },
+        {
+          "inner_tau_s": 0.15,
+          "stable": true,
+          "min_damping": 0.31096128658270783
+        }
+      ],
+      "discrete_highfreq_gain_rps_per_mm": 0.4771428571428572,
+      "synthetic_tests": [
+        {
+          "profile": 0,
+          "noise_mm": 0.5,
+          "cases": 8,
+          "faults": 0,
+          "not_captured": 0,
+          "worst_true_error_mm": 10.594,
+          "worst_estimate_mm": 10.608,
+          "worst_omega_step": 0.8
+        },
+        {
+          "profile": 0,
+          "noise_mm": 1.0,
+          "cases": 8,
+          "faults": 0,
+          "not_captured": 0,
+          "worst_true_error_mm": 10.803,
+          "worst_estimate_mm": 10.362,
+          "worst_omega_step": 0.8
+        },
+        {
+          "profile": 1,
+          "noise_mm": 0.5,
+          "cases": 8,
+          "faults": 0,
+          "not_captured": null,
+          "worst_true_error_mm": 1.449,
+          "worst_estimate_mm": 3.974,
+          "worst_omega_step": 0.3253
+        },
+        {
+          "profile": 1,
+          "noise_mm": 1.0,
+          "cases": 8,
+          "faults": 0,
+          "not_captured": null,
+          "worst_true_error_mm": 2.079,
+          "worst_estimate_mm": 5.412,
+          "worst_omega_step": 0.5664
+        },
+        {
+          "profile": 2,
+          "noise_mm": 0.5,
+          "cases": 8,
+          "faults": 0,
+          "not_captured": null,
+          "worst_true_error_mm": 0.344,
+          "worst_estimate_mm": 1.836,
+          "worst_omega_step": 0.3253
+        },
+        {
+          "profile": 2,
+          "noise_mm": 1.0,
+          "cases": 8,
+          "faults": 0,
+          "not_captured": null,
+          "worst_true_error_mm": 0.539,
+          "worst_estimate_mm": 3.208,
+          "worst_omega_step": 0.5664
+        },
+        {
+          "profile": 3,
+          "noise_mm": 0.5,
+          "cases": 8,
+          "faults": 0,
+          "not_captured": null,
+          "worst_true_error_mm": 0.344,
+          "worst_estimate_mm": 1.836,
+          "worst_omega_step": 0.3253
+        },
+        {
+          "profile": 3,
+          "noise_mm": 1.0,
+          "cases": 8,
+          "faults": 0,
+          "not_captured": null,
+          "worst_true_error_mm": 0.539,
+          "worst_estimate_mm": 3.208,
+          "worst_omega_step": 0.5664
+        }
+      ]
+    },
+    {
+      "label": "candidate",
+      "kp": 0.2,
+      "kd": 0.012,
+      "tau_D": 0.04,
+      "slew": 20,
+      "linearized_poles": [
+        {
+          "inner_tau_s": 0.09,
+          "stable": true,
+          "min_damping": 0.6322914896689245
+        },
+        {
+          "inner_tau_s": 0.12,
+          "stable": true,
+          "min_damping": 0.5227505519239561
+        },
+        {
+          "inner_tau_s": 0.15,
+          "stable": true,
+          "min_damping": 0.3991987217908518
+        }
+      ],
+      "discrete_highfreq_gain_rps_per_mm": 0.4666666666666667,
+      "synthetic_tests": [
+        {
+          "profile": 0,
+          "noise_mm": 0.5,
+          "cases": 8,
+          "faults": 0,
+          "not_captured": 0,
+          "worst_true_error_mm": 10.578,
+          "worst_estimate_mm": 10.605,
+          "worst_omega_step": 0.8
+        },
+        {
+          "profile": 0,
+          "noise_mm": 1.0,
+          "cases": 8,
+          "faults": 0,
+          "not_captured": 0,
+          "worst_true_error_mm": 10.791,
+          "worst_estimate_mm": 10.349,
+          "worst_omega_step": 0.8
+        },
+        {
+          "profile": 1,
+          "noise_mm": 0.5,
+          "cases": 8,
+          "faults": 0,
+          "not_captured": null,
+          "worst_true_error_mm": 1.581,
+          "worst_estimate_mm": 4.178,
+          "worst_omega_step": 0.3323
+        },
+        {
+          "profile": 1,
+          "noise_mm": 1.0,
+          "cases": 8,
+          "faults": 0,
+          "not_captured": null,
+          "worst_true_error_mm": 2.241,
+          "worst_estimate_mm": 5.563,
+          "worst_omega_step": 0.5838
+        },
+        {
+          "profile": 2,
+          "noise_mm": 0.5,
+          "cases": 8,
+          "faults": 0,
+          "not_captured": null,
+          "worst_true_error_mm": 0.345,
+          "worst_estimate_mm": 1.842,
+          "worst_omega_step": 0.3323
+        },
+        {
+          "profile": 2,
+          "noise_mm": 1.0,
+          "cases": 8,
+          "faults": 0,
+          "not_captured": null,
+          "worst_true_error_mm": 0.55,
+          "worst_estimate_mm": 3.227,
+          "worst_omega_step": 0.5838
+        },
+        {
+          "profile": 3,
+          "noise_mm": 0.5,
+          "cases": 8,
+          "faults": 0,
+          "not_captured": null,
+          "worst_true_error_mm": 0.345,
+          "worst_estimate_mm": 1.842,
+          "worst_omega_step": 0.3323
+        },
+        {
+          "profile": 3,
+          "noise_mm": 1.0,
+          "cases": 8,
+          "faults": 0,
+          "not_captured": null,
+          "worst_true_error_mm": 0.55,
+          "worst_estimate_mm": 3.227,
+          "worst_omega_step": 0.5838
+        }
+      ]
+    },
+    {
+      "label": "more_filter",
+      "kp": 0.2,
+      "kd": 0.012,
+      "tau_D": 0.05,
+      "slew": 20,
+      "linearized_poles": [
+        {
+          "inner_tau_s": 0.09,
+          "stable": true,
+          "min_damping": 0.5381160639781155
+        },
+        {
+          "inner_tau_s": 0.12,
+          "stable": true,
+          "min_damping": 0.4662015743067771
+        },
+        {
+          "inner_tau_s": 0.15,
+          "stable": true,
+          "min_damping": 0.37132031535263615
+        }
+      ],
+      "discrete_highfreq_gain_rps_per_mm": 0.4181818181818182,
+      "synthetic_tests": [
+        {
+          "profile": 0,
+          "noise_mm": 0.5,
+          "cases": 8,
+          "faults": 0,
+          "not_captured": 0,
+          "worst_true_error_mm": 10.543,
+          "worst_estimate_mm": 11.012,
+          "worst_omega_step": 0.8
+        },
+        {
+          "profile": 0,
+          "noise_mm": 1.0,
+          "cases": 8,
+          "faults": 0,
+          "not_captured": 0,
+          "worst_true_error_mm": 10.747,
+          "worst_estimate_mm": 10.376,
+          "worst_omega_step": 0.8
+        },
+        {
+          "profile": 1,
+          "noise_mm": 0.5,
+          "cases": 8,
+          "faults": 0,
+          "not_captured": null,
+          "worst_true_error_mm": 1.548,
+          "worst_estimate_mm": 4.135,
+          "worst_omega_step": 0.2993
+        },
+        {
+          "profile": 1,
+          "noise_mm": 1.0,
+          "cases": 8,
+          "faults": 0,
+          "not_captured": null,
+          "worst_true_error_mm": 2.119,
+          "worst_estimate_mm": 5.449,
+          "worst_omega_step": 0.5292
+        },
+        {
+          "profile": 2,
+          "noise_mm": 0.5,
+          "cases": 8,
+          "faults": 0,
+          "not_captured": null,
+          "worst_true_error_mm": 0.342,
+          "worst_estimate_mm": 1.842,
+          "worst_omega_step": 0.2993
+        },
+        {
+          "profile": 2,
+          "noise_mm": 1.0,
+          "cases": 8,
+          "faults": 0,
+          "not_captured": null,
+          "worst_true_error_mm": 0.56,
+          "worst_estimate_mm": 3.244,
+          "worst_omega_step": 0.5292
+        },
+        {
+          "profile": 3,
+          "noise_mm": 0.5,
+          "cases": 8,
+          "faults": 0,
+          "not_captured": null,
+          "worst_true_error_mm": 0.342,
+          "worst_estimate_mm": 1.842,
+          "worst_omega_step": 0.2993
+        },
+        {
+          "profile": 3,
+          "noise_mm": 1.0,
+          "cases": 8,
+          "faults": 0,
+          "not_captured": null,
+          "worst_true_error_mm": 0.56,
+          "worst_estimate_mm": 3.244,
+          "worst_omega_step": 0.5304
+        }
+      ]
+    },
+    {
+      "label": "softer_p",
+      "kp": 0.18,
+      "kd": 0.012,
+      "tau_D": 0.04,
+      "slew": 20,
+      "linearized_poles": [
+        {
+          "inner_tau_s": 0.09,
+          "stable": true,
+          "min_damping": 0.6744975797889207
+        },
+        {
+          "inner_tau_s": 0.12,
+          "stable": true,
+          "min_damping": 0.5734999878391795
+        },
+        {
+          "inner_tau_s": 0.15,
+          "stable": true,
+          "min_damping": 0.42870683172654017
+        }
+      ],
+      "discrete_highfreq_gain_rps_per_mm": 0.44666666666666666,
+      "synthetic_tests": [
+        {
+          "profile": 0,
+          "noise_mm": 0.5,
+          "cases": 8,
+          "faults": 0,
+          "not_captured": 0,
+          "worst_true_error_mm": 10.603,
+          "worst_estimate_mm": 11.0,
+          "worst_omega_step": 0.8
+        },
+        {
+          "profile": 0,
+          "noise_mm": 1.0,
+          "cases": 8,
+          "faults": 0,
+          "not_captured": 0,
+          "worst_true_error_mm": 10.816,
+          "worst_estimate_mm": 10.377,
+          "worst_omega_step": 0.8
+        },
+        {
+          "profile": 1,
+          "noise_mm": 0.5,
+          "cases": 8,
+          "faults": 0,
+          "not_captured": null,
+          "worst_true_error_mm": 1.728,
+          "worst_estimate_mm": 4.398,
+          "worst_omega_step": 0.3151
+        },
+        {
+          "profile": 1,
+          "noise_mm": 1.0,
+          "cases": 8,
+          "faults": 0,
+          "not_captured": null,
+          "worst_true_error_mm": 2.31,
+          "worst_estimate_mm": 5.624,
+          "worst_omega_step": 0.5602
+        },
+        {
+          "profile": 2,
+          "noise_mm": 0.5,
+          "cases": 8,
+          "faults": 0,
+          "not_captured": null,
+          "worst_true_error_mm": 0.335,
+          "worst_estimate_mm": 1.815,
+          "worst_omega_step": 0.3151
+        },
+        {
+          "profile": 2,
+          "noise_mm": 1.0,
+          "cases": 8,
+          "faults": 0,
+          "not_captured": null,
+          "worst_true_error_mm": 0.534,
+          "worst_estimate_mm": 3.201,
+          "worst_omega_step": 0.5602
+        },
+        {
+          "profile": 3,
+          "noise_mm": 0.5,
+          "cases": 8,
+          "faults": 0,
+          "not_captured": null,
+          "worst_true_error_mm": 0.335,
+          "worst_estimate_mm": 1.815,
+          "worst_omega_step": 0.3151
+        },
+        {
+          "profile": 3,
+          "noise_mm": 1.0,
+          "cases": 8,
+          "faults": 0,
+          "not_captured": null,
+          "worst_true_error_mm": 0.534,
+          "worst_estimate_mm": 3.201,
+          "worst_omega_step": 0.5602
+        }
+      ]
+    },
+    {
+      "label": "candidate_slow_slew",
+      "kp": 0.2,
+      "kd": 0.012,
+      "tau_D": 0.04,
+      "slew": 12,
+      "linearized_poles": [
+        {
+          "inner_tau_s": 0.09,
+          "stable": true,
+          "min_damping": 0.6322914896689245
+        },
+        {
+          "inner_tau_s": 0.12,
+          "stable": true,
+          "min_damping": 0.5227505519239561
+        },
+        {
+          "inner_tau_s": 0.15,
+          "stable": true,
+          "min_damping": 0.3991987217908518
+        }
+      ],
+      "discrete_highfreq_gain_rps_per_mm": 0.4666666666666667,
+      "synthetic_tests": [
+        {
+          "profile": 0,
+          "noise_mm": 0.5,
+          "cases": 8,
+          "faults": 0,
+          "not_captured": 0,
+          "worst_true_error_mm": 12.621,
+          "worst_estimate_mm": 12.638,
+          "worst_omega_step": 0.48
+        },
+        {
+          "profile": 0,
+          "noise_mm": 1.0,
+          "cases": 8,
+          "faults": 0,
+          "not_captured": 0,
+          "worst_true_error_mm": 12.91,
+          "worst_estimate_mm": 13.447,
+          "worst_omega_step": 0.48
+        },
+        {
+          "profile": 1,
+          "noise_mm": 0.5,
+          "cases": 8,
+          "faults": 0,
+          "not_captured": null,
+          "worst_true_error_mm": 1.794,
+          "worst_estimate_mm": 4.47,
+          "worst_omega_step": 0.3077
+        },
+        {
+          "profile": 1,
+          "noise_mm": 1.0,
+          "cases": 8,
+          "faults": 0,
+          "not_captured": null,
+          "worst_true_error_mm": 2.619,
+          "worst_estimate_mm": 5.845,
+          "worst_omega_step": 0.48
+        },
+        {
+          "profile": 2,
+          "noise_mm": 0.5,
+          "cases": 8,
+          "faults": 0,
+          "not_captured": null,
+          "worst_true_error_mm": 0.322,
+          "worst_estimate_mm": 1.809,
+          "worst_omega_step": 0.3077
+        },
+        {
+          "profile": 2,
+          "noise_mm": 1.0,
+          "cases": 8,
+          "faults": 0,
+          "not_captured": null,
+          "worst_true_error_mm": 0.444,
+          "worst_estimate_mm": 3.005,
+          "worst_omega_step": 0.48
+        },
+        {
+          "profile": 3,
+          "noise_mm": 0.5,
+          "cases": 8,
+          "faults": 0,
+          "not_captured": null,
+          "worst_true_error_mm": 0.322,
+          "worst_estimate_mm": 1.809,
+          "worst_omega_step": 0.3077
+        },
+        {
+          "profile": 3,
+          "noise_mm": 1.0,
+          "cases": 8,
+          "faults": 0,
+          "not_captured": null,
+          "worst_true_error_mm": 0.444,
+          "worst_estimate_mm": 3.005,
+          "worst_omega_step": 0.48
+        }
+      ]
+    }
+  ]
+}

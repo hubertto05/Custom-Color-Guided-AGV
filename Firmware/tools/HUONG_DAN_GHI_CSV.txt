@@ -1,0 +1,11 @@
+GHI CSV BẢN PD Y MỚI
+Đọc hướng dẫn Word/TXT trong deliverables của bộ ZIP.
+Trong Monitor: STOP, SET autostart 0; chọn bộ thử theo hướng dẫn. Giữ nguồn logic khi chuyển chương trình.
+Đóng Monitor, khay trống, xe giữa line. Khi thiết lập thì ngắt nguồn động cơ hoặc kê chắc bánh.
+Chạy trong PowerShell tại thư mục firmware mới:
+& "$env:USERPROFILE\.platformio\penv\Scripts\python.exe" .\tools\agv_line_run.py COM7 --profile FULL --out-dir .\logs\do
+Chờ READY, chuẩn bị xe và cấp nguồn động cơ rồi gõ START. Đặt hàng đỏ khi xe đã dừng ở trạm nhận.
+Sau DONE, đưa xe đã dừng về đầu và lấy hàng ra; chạy lại với --out-dir .\logs\xanh rồi dùng hàng xanh.
+Giữ cả CSV và raw log. FULL mới 52 trường, CSV 100 cột; phải dùng logger mới đi kèm.
+Sau STOP, bộ ghi yêu cầu STATUS và lưu #PD_RUN cuối cùng để không bỏ đỉnh giữa hai mẫu CSV.
+Chưa SAVE bộ thử cho tới khi đã kiểm tra cả hai nhánh và STOP thực tế. Mục tiêu 3 mm chưa được chứng minh.

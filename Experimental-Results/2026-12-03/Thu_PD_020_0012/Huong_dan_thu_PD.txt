@@ -1,0 +1,56 @@
+﻿BỘ PD ĐỀ NGHỊ THỬ TIẾP - 03/12/2026
+
+Đây là bộ thử trên firmware hiện có, không phải bộ đã xác nhận tối ưu trên xe. Chưa gửi lệnh UART, chưa thay firmware hay hệ số thực tế của xe.
+
+THÔNG SỐ
+v_ref=0.30 m/s. Giữ PI trái 0.355 / 3.317, phải 0.320 / 3.046.
+PD: Kp=0.20; Kd=0.012; d_filter=1; pd_d_tau=0.04 s.
+Giữ pd_omega_slew=20 rad/s², pd_omega_limit như lượt cũ. Không giảm tốc độ để đạt kết quả dễ hơn.
+
+LÝ DO CHỌN
+Giảm nhẹ Kp so với 0.22 để giảm đánh lái theo sai số; tăng Kd so với 0.009 để tăng hãm ở dải dao động. Đồng thời tăng tau từ 0.03 lên 0.04 s để hạn chế phần tăng độ nhạy của D ở tần số cao. Kd lớn hơn không tự động đồng nghĩa bớt lắc nếu không xét lọc, độ trễ và nguồn sai số.
+
+Ba log PI được khớp xấp xỉ bậc nhất: tau trái ~0.084 s, phải ~0.094 s, delay ~0.004 s. Đây là khớp gần đúng, không phải nhận dạng đầy đủ, không đủ độ phân giải để coi delay 4 ms là đo chính xác. Kiểm tra thêm các tau 0.09/0.12/0.15 s trong mô hình tuyến tính với v=0.3 m/s và offset cảm biến 0.068 m. Mô hình bỏ qua trượt, ma sát phi tuyến, sai số quang học và slew khi tính cực. Các cực của cả bộ cũ lẫn bộ thử đều ổn định trong các giả định này; bộ mới có tỷ số tắt dần tối thiểu ~0.632/0.523/0.399 so với ~0.580/0.413/0.311 của bộ cũ.
+
+Kiểm tra mô hình Y phi tuyến dùng mã kiểm tra đi kèm bản phát hành trước: bộ thử không lỗi ở 64 trường hợp giả lập (4 kiểu đường x 2 mức nhiễu x 8 trường hợp), trong đó 16 trường hợp Y đều bắt được nhánh trong mô hình. Tuy nhiên, đỉnh lệch thật giả lập ở Y vẫn ~10.6-10.8 mm, gần như không cải thiện so với cũ. Vì vậy mô hình không chứng minh bộ số này chữa được Y, càng không chứng minh dưới 3 mm.
+
+Đã cân nhắc giảm slew từ 20 xuống 12: mô hình làm đỉnh Y xấu hơn, nên giữ slew=20 để tránh hạn chế khả năng bắt nhánh. Không diễn giải mô phỏng là dự đoán chính xác sa bàn thật.
+
+ĐIỀU KIỆN THỬ
+Giữ cấu hình cơ khí, vị trí cảm biến, ánh sáng, pin và tải tương đương lượt cũ. Thử hai màu. Không đổi PI hay hiệu chuẩn line trong cùng lượt so sánh, trừ khi kiểm tra cho thấy hiệu chuẩn không đúng.
+
+GỬI TỪNG LỆNH TRONG MONITOR KHI XE ĐÃ DỪNG
+STOP
+RESET
+TELEM 0
+SET v_ref 0.30
+SET pd_kp 0.20
+SET pd_kd 0.012
+SET pd_d_filter 1
+SET pd_d_tau 0.04
+SET pd_omega_slew 20
+GAINS
+STATUS
+
+Kiểm tra không có #ERR; STATUS READY, error NONE; GAINS đúng bộ số trên. Chưa SAVE. Giữ nguồn logic khi chuyển sang logger để các thay đổi RAM còn nguyên. Không dùng LOAD vì có thể nạp lại cấu hình khác đã lưu, gồm cả hiệu chuẩn.
+
+GHI LOG
+Đóng Monitor. Trong PowerShell tại thư mục firmware, chạy:
+& "$env:USERPROFILE\.platformio\penv\Scripts\python.exe" .\tools\agv_line_run.py COM7 --profile FULL --out-dir .\logs\pd_020_0012\do
+Khi logger báo READY, chuẩn bị xe trên line rồi gõ START. Đặt hàng đỏ khi xe dừng tại trạm nhận. Lưu cả CSV và raw.log.
+Đưa xe đã dừng về đầu, lấy hàng ra, rồi chạy:
+& "$env:USERPROFILE\.platformio\penv\Scripts\python.exe" .\tools\agv_line_run.py COM7 --profile FULL --out-dir .\logs\pd_020_0012\xanh
+Gõ START khi sẵn sàng, dùng hàng xanh. STOP có thể gõ trong logger để dừng lượt.
+
+ĐÁNH GIÁ
+So sánh dao động omega/tốc độ đặt/PWM, sai số MAE/p95/đỉnh ở bám line thường, và tách riêng Y. Kiểm tra nguồn sai số đổi OUTER_EDGE/FULL và #PD_RUN cuối lượt. Không tối ưu chỉ theo một giá trị RMS toàn lượt hoặc chỉ cảm nhận êm nếu xe bám nhánh kém đi.
+Chỉ SAVE khi cả hai nhánh chạy chấp nhận được. Hiện tại còn lỗi chuyển cách ước lượng ở Y: e_pd có thể nhảy dù e_raw ít đổi. Không thể sửa dứt điểm lỗi đó chỉ bằng bộ số PD.
+
+QUAY VỀ ĐÚNG BỘ CỦA HAI LOG GỐC NẾU LƯỢT MỚI KÉM HƠN
+STOP
+RESET
+SET pd_kp 0.22
+SET pd_kd 0.009
+SET pd_d_tau 0.03
+GAINS
+Chỉ thay lại ba thông số đã đổi; không xóa hiệu chuẩn, không thay PI. Các thiết lập còn lại đã giữ như log gốc.

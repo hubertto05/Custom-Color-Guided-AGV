@@ -1,0 +1,48 @@
+{
+  "kind": "synthetic closed-loop smoke test, not physical proof",
+  "actual_C_modules": [
+    "line_sensor",
+    "line_guide",
+    "pd_line",
+    "pi_speed"
+  ],
+  "assumptions": {
+    "speed_mps": 0.3,
+    "sensor_lookahead_m": 0.068,
+    "sensor_pitch_mm": 14,
+    "line_halfwidth_mm": 12,
+    "optical_sigma_mm": 2.5,
+    "optical_peak": 0.95,
+    "fork_angles_deg": [
+      10,
+      15
+    ],
+    "PI_model_K": [
+      23.82,
+      25.94
+    ],
+    "PI_model_A": [
+      7.555,
+      7.701
+    ],
+    "encoder_CPR_assumed": [
+      1321.5,
+      1325
+    ],
+    "PD_Kp": 0.25,
+    "PD_Kd": 0.008,
+    "PD_tau_s": 0.05,
+    "omega_growth_limit_rps2": 20,
+    "omega_unwind_limit_rps2": 80
+  },
+  "candidate_cases": 8,
+  "candidate_navigation_pass": 8,
+  "candidate_pointwise_3mm_pass": 0,
+  "candidate_max_true_error_mm": 10.44,
+  "physical_track_validated": false,
+  "remarks": [
+    "The track and optical response are assumed and do not reproduce the actual floor.",
+    "The baseline10degree fault is a synthetic model outcome, not a claim about past physical runs.",
+    "No case proves pointwise3mm; the model deliberately retains raw geometric error."
+  ]
+}

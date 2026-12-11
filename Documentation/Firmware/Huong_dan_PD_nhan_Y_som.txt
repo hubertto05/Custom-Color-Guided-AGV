@@ -1,0 +1,245 @@
+﻿HƯỚNG DẪN PD NHẬN NHÁNH Y SỚM
+
+Bản thử ngày 01 12 2026 với vận tốc đặt 0,30 m/s
+
+Bản này thay cách tìm tâm nhánh trước điểm tách Y và làm dịu lệnh quay của PD. PI từng bánh giữ nguyên. Bộ tham số mới là ứng viên cần thử trên xe; mục tiêu sai số nhỏ hơn 3 mm tại mọi điểm, kể cả Y, chưa được chứng minh đạt trên phần cứng.
+
+
+
+1 Vì sao cần thay thuật toán
+
+Hai log cũ ngày 01 12 có đỉnh sai số ở Y là 21,38 mm với hàng đỏ và 21,13 mm với hàng xanh. Trước nhánh Y, đỉnh trên đoạn TO_FORK lần lượt 6,15 và 6,55 mm. Vì vậy vấn đề không chỉ nằm ở vài mẫu lúc chọn nhánh, và RMS nhỏ không chứng minh mọi mẫu đều dưới 3 mm.
+
+Ở bản cũ, tâm toàn dãy còn gần 0 nhưng khi đổi sang cụm trái hoặc phải, tâm cụm được chọn có thể ở khoảng 21 mm. Bản mới dùng hình dạng vùng đen đang rộng dần để bắt đầu dẫn vào nhánh sớm hơn; không cắt sai số về 3 mm để làm đẹp số liệu.
+
+
+
+Cách nhận và giữ nhánh
+
+Sau khi biết màu và đã rời vạch trạm nhận hàng, bộ dẫn học bề rộng biểu kiến của line thường và khoảng cách riêng từ từng mép đến tâm toàn dãy. Chỉ học khi mức đen đủ rõ và tâm nằm giữa hai mép; bỏ qua mẫu yếu hoặc có khoảng cách mép không hợp lệ. Hai khoảng cách được học độc lập để giữ bất đối xứng quang học; không thay bằng nửa bề rộng vạch danh định 26 mm.
+
+Khi vùng đen rộng lên đủ rõ, bộ dẫn đóng băng các giá trị đã học và xác nhận dấu hiệu trong 30 ms. Điều kiện dùng tổng mức đen ít nhất 2,15, hai mắt trong ít nhất 0,5, mắt giữa ít nhất 0,7 và bề rộng tăng ít nhất 8 mm so với mức đã học. Thứ tự cảm biến được đổi theo line_order trước khi tính hình học.
+
+Mục tiêu nhánh lấy từ mép ngoài quan sát được cộng hoặc trừ khoảng cách mép đến tâm đã học. Khi hai cụm tách rõ và mép ngoài ra khỏi dãy, dùng mép trong đang thấy với khoảng cách đối diện. Lựa chọn trái hoặc phải giữ theo màu đã nhận.
+
+Bộ dẫn chỉ trả về bám tâm thường khi vùng line đã trở lại gần bề rộng thường, đủ mép quan sát, không còn rộng và mục tiêu nằm trong ±3 mm liên tục 100 ms; thời gian bắt nhánh tối thiểu 100 ms. Không bắt buộc phải nhìn thấy hai cụm nếu việc rẽ sớm đã đưa nhánh còn lại ra khỏi vùng nhìn.
+
+
+
+Khi mất thông tin hình học
+
+Nếu cả dãy đen, không thấy mép đủ tin cậy hoặc mục tiêu nhảy xa sang phía đối diện khiến không giữ được nhận dạng nhánh, trạng thái là chưa quan sát được. HOLD chỉ giữ mục tiêu cuối tối đa 80 ms, guide_valid vẫn bằng 0. Hết thời gian này xe phanh và báo lỗi. BRANCH có giới hạn bắt nhánh 2 giây. STOP vẫn được ưu tiên; các bước chờ không chặn việc đọc cảm biến và nhận lệnh.
+
+
+================================================================
+
+
+
+2 Nâng cấp và giữ dữ liệu cũ
+
+Ngắt nguồn động cơ hoặc kê chắc bánh, vẫn cấp nguồn logic STM32. Ghi lại kết quả UART trước khi nạp. Chỉ mở một chương trình giữ cổng COM7; thay số cổng nếu máy nhận khác.
+
+STOP
+TELEM 0
+STATUS
+GAINS
+GET cpr_l
+GET cpr_r
+GET enc_sign_l
+GET enc_sign_r
+GET motor_sign_l
+GET motor_sign_r
+GET autostart
+
+Lưu giá trị autostart ban đầu. Gửi tiếp để tránh tự chạy trong lúc nâng cấp; SAVE cũng giữ bộ hệ số và hiệu chuẩn đang có trong RAM. Chờ #OK SAVE rồi mới nạp.
+
+SET autostart 0
+SAVE
+
+Giải nén toàn bộ gói, ưu tiên đường dẫn ngắn không dấu như D:\AGV. Mở Terminal tại firmware/agv_fw_pd_y_030 và nạp bản prebuilt đã kiểm tra:
+
+powershell -ExecutionPolicy Bypass -File .\nap_firmware.ps1
+
+Script sao lưu trang tham số 1 KB tại 0x0800FC00, nạp ứng dụng trong vùng 63 KB và đối chiếu trang tham số sau nạp. Giữ thư mục backups và log. Nếu sao lưu, nạp hoặc đối chiếu lỗi, giữ xe dừng; không xóa toàn chip hoặc SAVE lên dữ liệu chưa kiểm tra.
+
+Flash v6 hoặc v7 hợp lệ được chuyển sang v8 trong RAM, giữ các hệ số PI, PD, hiệu chuẩn line và màu, CPR, dấu, cấu hình nhiệm vụ, autostart và TCS. V7 giữ v_ref đã lưu; V6 chưa có tham số này nên nhận 0,300 m/s. Tham số mới pd_omega_slew nhận 20. Việc chuyển đổi khi đọc không tự ghi Flash.
+
+
+
+Kiểm tra ngay sau nạp
+
+STOP
+STATUS
+GAINS
+GET v_ref
+GET pd_omega_slew
+GET cpr_l
+GET cpr_r
+GET enc_sign_l
+GET enc_sign_r
+GET autostart
+LINE
+COLOR
+
+STATUS cần báo params_v=8. So GAINS, CPR, dấu và autostart với bản ghi trước nạp; kiểm tra Vref, giới hạn mới và chức năng LINE, COLOR. cal_line=1, cal_color=1, tcs=1 và source=flash chưa đủ để kết luận dữ liệu thực tế đúng. Nếu dữ liệu giữ đúng và cảm biến hoạt động đúng thì không cần hiệu chuẩn lại chỉ vì nâng cấp.
+
+
+================================================================
+
+
+
+3 Đặt bộ PD thử ở vận tốc không đổi
+
+Nâng cấp giữ bộ hệ số đã lưu, nên không mặc nhiên đổi sang bộ thử dưới đây. Gửi từng dòng trong Monitor UART khi xe đang STOP; các lệnh này không gõ vào PowerShell. Bộ thử chưa được xác nhận đạt mục tiêu 3 mm trên xe.
+
+STOP
+SET pd_kp 0.25
+SET pd_kd 0.008
+SET pd_d_tau 0.05
+SET pd_d_filter 1
+SET v_ref 0.30
+SET pd_omega_slew 20
+GAINS
+GET v_ref
+GET pd_omega_slew
+
+Chưa SAVE trong giai đoạn thử. SET thay RAM và hủy lịch tự chạy đang chờ. Giữ nguồn logic khi chuyển từ Monitor sang công cụ ghi CSV. Tắt nguồn hoặc LOAD sẽ đọc lại bộ đã lưu trước đó.
+
+Tham số | Bộ thử | Ý nghĩa
+
+pd_kp | 0.25 | P bám line  (rad/s)/mm
+
+pd_kd | 0.008 | D bám line  (rad/s)/(mm/s)
+
+pd_d_tau | 0.05 | Thời gian lọc D  s
+
+pd_d_filter | 1 | Bật lọc D
+
+v_ref | 0.30 | Vận tốc đặt  m/s
+
+pd_omega_slew | 20 | Tốc độ tăng độ lớn lệnh quay  rad/s²
+
+Giới hạn tăng độ lớn lệnh quay là 20 rad/s²; giảm về 0 dùng tốc độ 80 rad/s² để tháo lệnh cũ nhanh hơn. Khi đảo dấu, bộ giới hạn đưa lệnh qua 0 rồi mới tăng theo hướng mới. Đặt pd_omega_slew=0 tắt bộ giới hạn này. Giới hạn này tác động lên lệnh quay, không cắt giá trị sai số đo.
+
+PD và PI vẫn cập nhật mỗi 10 ms. Khi đổi cách đo mục tiêu hoặc nhận lại quan sát sau HOLD, lịch sử đạo hàm được đặt theo mục tiêu mới để tránh xung giả; lệnh quay đang phát vẫn giữ tính liên tục. Bộ học mép chỉ học hình dạng line, không tự tune Kp, Kd hoặc PI.
+
+
+
+PI giữ nguyên
+
+Tên UART | Giá trị trong hai log cũ
+
+pi_kp_l | 0.355
+
+pi_ki_l | 3.317
+
+pi_kp_r | 0.320
+
+pi_ki_r | 3.046
+
+Không gửi SET cho PI trong quy trình này. Nếu GAINS sau nạp khác bản đã ghi trước nạp, dừng thử để xác minh dữ liệu. Các giá trị trong bảng là mốc đối chiếu từ log cũ, không phải lệnh ghi đè PI của xe.
+
+
+================================================================
+
+
+
+4 Thử và ghi riêng hai tuyến màu
+
+Mở Monitor nếu cần kiểm tra:
+
+& "$env:USERPROFILE\.platformio\penv\Scripts\platformio.exe" `
+  device monitor --port COM7 --baud 115200
+
+Đặt xe ngay ngắn trên đầu line. Gọi LINE, kiểm tra found=1 và sai số gần 0 trước START; lượt xanh cũ đã bắt đầu lệch khoảng 5,55 mm. Giữ cùng tải, nguồn, ánh sáng và Vref 0,30 m/s khi so các lượt. Bật nguồn động cơ chỉ khi đã chuẩn bị thử.
+
+Gửi STOP rồi đóng Monitor bằng Ctrl+C hoặc nút thùng rác của Terminal. Giữ nguồn logic để bộ thử trong RAM không mất. Mở PowerShell mới trong đúng thư mục firmware mới.
+
+
+
+Ghi lượt hàng đỏ
+
+& "$env:USERPROFILE\.platformio\penv\Scripts\python.exe" `
+  .\tools\agv_line_run.py COM7 --profile FULL --out-dir .\logs\do
+
+Chờ thông báo READY rồi gõ START. Đưa hàng đỏ ở trạm đúng trình tự. Khi DONE, chương trình ghi file CSV và .raw.log cùng tên vào logs/do. Nếu cần dừng sớm, gửi STOP vào công cụ ghi hoặc ngắt nguồn động cơ theo tình huống thực tế.
+
+
+
+Ghi lượt hàng xanh
+
+& "$env:USERPROFILE\.platformio\penv\Scripts\python.exe" `
+  .\tools\agv_line_run.py COM7 --profile FULL --out-dir .\logs\xanh
+
+Đặt lại xe ở đầu line và dùng hàng xanh. Giữ cả CSV lẫn .raw.log để biết bộ hệ số thực sự của từng lượt. Nên lặp lại ít nhất ba lượt mỗi màu để xem tính lặp lại, không dùng một lượt thuận lợi làm kết luận chung.
+
+
+
+Dùng đúng công cụ ghi mới
+
+FULL mới có 52 trường UART gốc và CSV 100 cột. Phải chạy tools/agv_line_run.py của gói mới; các công cụ cũ chỉ nhận 43 hoặc 48 trường sẽ không đọc được FULL mới. Công cụ mới giữ khả năng đọc các dạng cũ được hỗ trợ.
+
+Vẫn có tốc độ đặt và đo hai bánh, PWM, encoder và các bí danh rpmL_ref, rpmL_meas, rpmR_ref, rpmR_meas, pwm_L_percent, pwm_R_percent. Tốc độ xe và tốc độ quay đo là giá trị suy ra từ encoder, không phải phép đo quỹ đạo bên ngoài.
+
+
+
+Build lại hoặc trở về bộ cũ
+
+powershell -ExecutionPolicy Bypass -File .\build_firmware.ps1
+powershell -ExecutionPolicy Bypass -File .\nap_firmware.ps1 -Build
+
+Lệnh đầu chỉ build, lệnh sau build mới rồi nạp qua quy trình sao lưu trang tham số. Script hỗ trợ đường dẫn dự án có dấu bằng đường dẫn ASCII thay thế. Không dùng Upload trực tiếp nếu muốn giữ quy trình sao lưu và đối chiếu này.
+
+Nếu chạy xấu hơn hoặc báo LINE_LOST tại Y, STOP và giữ log lỗi. LOAD trả về tham số đã lưu trước thử; muốn trở về thuật toán cũ phải nạp đúng firmware cũ đã giữ. Không tăng HOLD, tắt kiểm tra quan sát hoặc cắt sai số để tạo kết quả dưới 3 mm.
+
+
+================================================================
+
+
+
+5 Đọc kết quả và lưu bộ đạt yêu cầu
+
+Cột CSV | Cách đọc
+
+e_raw_mm | Tâm trọng số toàn bộ 5 mắt trước LUT; không đổi thành tâm nhánh
+
+e_meas_mm  e_pd_mm | Mục tiêu đang đưa vào PD theo cách dẫn hiện tại; HOLD là giá trị giữ lại
+
+omega_pd_radps | Lệnh P và D trước giới hạn biên độ và tốc độ đổi lệnh
+
+omega_radps | Lệnh quay sau các giới hạn, dùng tính tốc độ đặt bánh
+
+guide_phase | 0 OFF   1 LEARN   2 EARLY   3 SPLIT   4 ALIGNED
+
+guide_method | 0 FULL   1 mép ngoài   2 mép trong   3 cụm   4 HOLD   5 không có
+
+guide_valid  target_observed | 1 có quan sát mục tiêu; 0 chưa có quan sát đủ dùng
+
+line_width_mm | Bề rộng biểu kiến; 0 là thiếu mép quan sát, không phải vạch rộng 0 mm
+
+under_3mm_observed | 1 là mẫu đang bám, có quan sát và |e_pd| < 3 mm; 0 là |e_pd| ≥ 3 mm; ô trống là chưa xác minh hoặc không ở mẫu bám hợp lệ
+
+Không bỏ các đoạn HOLD hoặc guide_valid=0 để kết luận đạt. Trong lượt đang chạy, các đoạn đó phải ghi là CHƯA XÁC MINH; ô trống không phải đạt. Nếu có bất kỳ mẫu quan sát nào |e_pd| ≥3 mm thì tiêu chí dưới 3 mm tại mọi điểm chưa đạt, dù RMS thấp.
+
+
+
+Thống kê trực tiếp ở vòng điều khiển 100 Hz
+
+Cột CSV | Ý nghĩa trong lượt
+
+run_e_max_cmm
+run_e_max_mm | Đỉnh |e| ở các nhịp có quan sát; cmm chia 100 thành mm
+
+run_e_ge3_ticks | Số nhịp có quan sát và |e| ≥ 3 mm
+
+run_guide_unknown_ticks | Số nhịp chưa có quan sát mục tiêu đủ dùng, gồm HOLD
+
+run_control_ticks | Nhịp bám line, gồm nhịp bị chặn do thiếu quan sát; không tính chờ hoặc phanh đích trên nền trắng
+
+run_pd_under3_recorded | 1 khi lượt đã bắt đầu, số nhịp >0, ge3=0, unknown=0 và không lỗi; 0 khi không xác nhận đạt; trống khi chưa có nhịp của lượt
+
+Thống kê chạy ở 100 Hz, kể cả nhịp bám bị phanh do thiếu quan sát; CSV 20 Hz chỉ hiển thị bản tóm tắt. Chỉ START lượt mới hoặc khởi tạo mới xóa; STOP, DONE, RESET, SET và phanh giữ kết quả. Cuối phiên, công cụ gửi STOP rồi STATUS để lấy dòng #PD_RUN trong .raw.log. Chờ kết thúc trước khi đóng Terminal hoặc START lượt khác. Có lỗi thì không xác nhận đạt.
+
+Giá trị mm vẫn là ước lượng quang học, không phải sai lệch đo ngoài. Cờ 100 Hz chỉ xác nhận tiêu chí của bộ ước lượng đã ghi; cần đo thực tế để khẳng định 3 mm vật lý. Mô hình Y đi đúng nhánh trong 8/8 kịch bản đã xét nhưng đỉnh lệch còn khoảng 7–10 mm. Mô hình đó chưa đạt mục tiêu và không thay thế kiểm tra trên xe.
+
+Chỉ SAVE khi đã xem đủ cả hai màu và chấp nhận kết quả thực tế. Sau SAVE, LOAD và kiểm tra GAINS, GET v_ref, GET pd_omega_slew; tắt bật nguồn logic để kiểm tra lưu bền. Giữ autostart=0 đến khi hoàn tất thử, rồi khôi phục giá trị mong muốn và SAVE.

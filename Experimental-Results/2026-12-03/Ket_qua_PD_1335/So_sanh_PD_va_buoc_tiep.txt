@@ -1,0 +1,57 @@
+﻿SO SÁNH HAI LƯỢT PD MỚI 13:35 VỚI HAI LƯỢT 12:51/12:55 NGÀY 03/12/2026
+
+KẾT LUẬN
+Bộ mới làm giảm đỉnh sai số ghi nhận ở cả hai lượt, nhưng không cải thiện đồng đều toàn hành trình. Đoạn TO_FORK có sai số trung bình lớn hơn ở cả hai màu; tỷ lệ tick sai số >=3 mm toàn lượt xanh cũng tăng. Chưa thể chốt SAVE bộ này hay coi đã hết lắc.
+Sai số là sai số mục tiêu firmware ước lượng tại dãy cảm biến, không phải đo độ lệch ngang độc lập trên sa bàn. Hai lượt cho mỗi bộ không đủ xác nhận thống kê rằng mọi khác biệt đều do hệ số, vì vị trí đặt xe, tải, ánh sáng và pin chưa được kiểm soát đầy đủ.
+
+XÁC NHẬN CẤU HÌNH
+Đã đọc thêm raw.log cùng tên cạnh hai CSV do người dùng gửi để tái ghép STATUS, GAINS, sự kiện và bộ đếm cuối lượt. 52 trường native trong CSV khớp chính xác các frame raw ở mọi thời điểm ghi; hex và text raw khớp nhau.
+Cả hai log mới: Kp=0.20, Kd=0.012, d_filter=1, tau_D=0.040 s, omega_slew=20 rad/s². PI trái 0.355/3.317, phải 0.320/3.046. v_ref=0.30 m/s; omega_limit hiệu dụng=2.222222 rad/s.
+Đỏ có 615 dòng CSV, xanh 616; mỗi dòng 100 cột. Log FULL 20 Hz; chu kỳ điều khiển 100 Hz. Cả hai có DONE/STOP, error=NONE, unknown_ticks cuối lượt=0; bộ đếm overruns/tx_drop/rx_overflow trong dữ liệu đều không tăng.
+
+CŨ -> MỚI
+ĐỎ
+Đỉnh sai số theo #PD_RUN cuối lượt, 100 Hz: 9.523527 -> 7.701445 mm.
+Tick |e|>=3 mm: 493/2195 (22.46%) -> 470/2207 (21.30%).
+Sai số trung bình tuyệt đối từng trạng thái (20 Hz; chỉ mẫu di chuyển có line):
+  TO_LOAD: 0.893 -> 0.901 mm; max mẫu 20 Hz 3.69 -> 3.58 mm.
+  TO_FORK: 2.378 -> 2.589 mm; max mẫu 20 Hz 6.02 -> 6.79 mm.
+  BRANCH: 4.864 -> 4.518 mm; max mẫu 20 Hz 9.15 -> 7.54 mm.
+  TO_END: 1.305 -> 1.352 mm; max mẫu 20 Hz 5.36 -> 5.02 mm.
+RMS sai lệch tốc độ ở BRANCH, trái/phải: 23.21/24.71 -> 24.72/24.08 rpm.
+
+XANH
+Đỉnh sai số theo #PD_RUN cuối lượt, 100 Hz: 9.435777 -> 7.496353 mm.
+Tick |e|>=3 mm: 468/2232 (20.97%) -> 501/2235 (22.42%).
+Sai số trung bình tuyệt đối từng trạng thái (20 Hz; chỉ mẫu di chuyển có line):
+  TO_LOAD: 0.850 -> 0.858 mm; max mẫu 20 Hz 3.90 -> 3.60 mm.
+  TO_FORK: 2.397 -> 2.579 mm; max mẫu 20 Hz 6.42 -> 7.50 mm.
+  BRANCH: 6.102 -> 4.219 mm; max mẫu 20 Hz 9.11 -> 7.43 mm.
+  TO_END: 1.426 -> 1.517 mm; max mẫu 20 Hz 6.77 -> 6.31 mm.
+RMS sai lệch tốc độ ở BRANCH, trái/phải: 29.79/30.66 -> 18.15/18.43 rpm.
+
+KIỂM TRA ĐOẠN CONG CÓ QUÃNG ĐƯỜNG TƯƠNG ĐƯƠNG
+Lấy TO_FORK tại quãng đường encoder 0.20-2.00 m sau sự kiện COLOR (đã chốt màu và bắt đầu chạy tiếp). Loại phần tăng tốc đầu và lân cận nhánh. Đỏ: MAE 2.669 -> 2.957 mm; xanh: 2.689 -> 2.990 mm. Kết quả vẫn cùng hướng khi bỏ 500 ms đầu và 300 ms cuối trạng thái. Không dùng sai số toàn lượt có thời gian chờ hàng để so sánh.
+Trung bình e có dấu tăng cùng chiều: đỏ +2.494 -> +2.849 mm, xanh +2.586 -> +2.865 mm. Kp giảm là một giải thích hợp lý cho độ lệch cần để tạo lệnh rẽ ở đoạn cong, nhưng chưa chứng minh là nguyên nhân duy nhất.
+
+ĐÁNH GIÁ LẮC
+Không đồng nhất đỉnh sai số với độ rung. Đã đối chiếu omega đặt/đo, PWM và sai lệch tốc độ bánh. Lượt xanh ở BRANCH có RMS sai lệch tốc độ giảm rõ; lượt đỏ BRANCH không cải thiện đều hai bánh. Trên line thường mức biến động chưa giảm nhất quán giữa hai màu. Một chỉ số mô tả bổ sung là RMS phần dư sau bỏ trung bình trượt tâm 11 mẫu (0.55 s danh định); cách này không phải phép đo rung cơ học và không phù hợp so sánh BRANCH ngắn khi số mẫu lõi còn ít.
+Mục tiêu Y vẫn có bước nhảy: đỏ tại t=70870 ms đổi phương pháp sang FULL, e_pd từ -1.76 lên +4.42 mm trong 50 ms. Xanh tại t=129293 ms e_pd từ +3.95 xuống -6.38 mm trong 53 ms, dù e_raw chỉ đổi -1.50 mm. Do đó vấn đề không chỉ nằm ở hai số Kp/Kd.
+Trong các mẫu mới, omega sau giới hạn/slew lớn nhất khoảng 1.738 rad/s đỏ và 1.647 rad/s xanh; không thấy nó đứng ở mức giới hạn 2.222222. Tuy nhiên omega PD trước giới hạn của lượt xanh đạt 2.876 rad/s trong mẫu ghi, nên không được kết luận limiter không hề tác động. Log 20 Hz cũng có thể bỏ qua đỉnh giữa các mẫu.
+
+LƯỢT THỬ TIẾP THEO
+Chỉ tăng Kp từ 0.20 lên 0.22; giữ Kd=0.012, tau_D=0.04 s, lọc D=1, slew=20, giới hạn omega hiện tại, v_ref=0.30 m/s và PI như cũ. Mục đích lấy lại lực bám ở đoạn cong trong khi giữ D/lọc của lượt mới để so sánh một thay đổi. Đây là đề nghị thử, chưa được kiểm chứng trên xe và không bảo đảm dưới 3 mm.
+Gửi từng lệnh khi xe đã dừng:
+STOP
+RESET
+SET pd_kp 0.22
+GAINS
+STATUS
+Chưa SAVE; giữ nguồn logic khi chuyển Monitor sang logger. Chạy lại hai màu, ghi FULL như trước, dùng thư mục mới để phân biệt lượt. So sánh sai số và biến động bánh theo từng đoạn, không chỉ đỉnh toàn lượt. Nếu lắc hoặc bám nhánh kém đi thì STOP và quay về Kp=0.20 khi đang dừng.
+Các lệnh, tham số đều tồn tại trong firmware hiện tại. Bộ phân tích này không sửa firmware, không gửi UART và không thay thông số trên xe.
+
+NGUỒN MỚI
+D:\AGV_PD_Y_030_20261201\AGV_PD_Y_030_20261201\firmware\agv_fw_pd_y_030\logs\do\agv_full_20261203_133501_166569.csv
+D:\AGV_PD_Y_030_20261201\AGV_PD_Y_030_20261201\firmware\agv_fw_pd_y_030\logs\do\agv_full_20261203_133501_166569.raw.log
+D:\AGV_PD_Y_030_20261201\AGV_PD_Y_030_20261201\firmware\agv_fw_pd_y_030\logs\xanh\agv_full_20261203_133559_645351.csv
+D:\AGV_PD_Y_030_20261201\AGV_PD_Y_030_20261201\firmware\agv_fw_pd_y_030\logs\xanh\agv_full_20261203_133559_645351.raw.log
