@@ -3,6 +3,7 @@
 STM32F103C8T6 AGV with color routing, mechanical design, custom electronics and PI/PD control.
 
 ## Configuration
+- Mechanical design
 - MAIN controller PCB
 - LINE14 sensor (14 mm pitch)
 - Firmware: AGV_PD_Y_030_20261201
